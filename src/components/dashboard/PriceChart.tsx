@@ -9,6 +9,11 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
+import type {
+  ValueType,
+  NameType,
+} from "recharts/types/component/DefaultTooltipContent";
+
 interface PriceChartProps {
   prices: [number, number][];
 }
@@ -28,14 +33,15 @@ export default function PriceChart({ prices }: PriceChartProps) {
       <ResponsiveContainer width="100%" height={350}>
         <LineChart data={data}>
           <XAxis dataKey="date" />
+
           <YAxis
             domain={["dataMin", "dataMax"]}
-            tickFormatter={(value) => `$${value.toLocaleString()}`}
+            tickFormatter={(value) => `$${Number(value).toLocaleString()}`}
           />
 
           <Tooltip
-            formatter={(value: number) => [
-              `$${value.toLocaleString()}`,
+            formatter={(value: ValueType, _name: NameType) => [
+              `$${Number(value).toLocaleString()}`,
               "Price",
             ]}
           />
