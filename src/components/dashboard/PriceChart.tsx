@@ -40,10 +40,11 @@ export default function PriceChart({ prices }: PriceChartProps) {
           />
 
           <Tooltip
-            formatter={(value: ValueType, _name: NameType) => [
-              `$${Number(value).toLocaleString()}`,
-              "Price",
-            ]}
+              contentStyle={{
+             backgroundColor: "#0f172a",
+              border: "1px solid #334155",
+             borderRadius: "12px",
+         }}
           />
 
           <Line
